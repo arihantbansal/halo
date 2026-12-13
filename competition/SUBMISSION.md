@@ -26,7 +26,7 @@ Headline metric (equal-weight mean of four single-pass strict accuracies): **57.
 - Chromium live browser missing targets refused (n=60): 40.0% → 5.0% (24/60 → 3/60)
 - Chromium live browser overall standalone (n=140): 45.71% → 42.14% (64/140 → 59/140)
 
-Full details, paired outcomes, and interactive browser trials: https://huggingface.co/spaces/arihantbansal/glimmer-cua and `competition/glimmer_cua/REPORT.md`.
+Full details, paired outcomes, and interactive browser trials: https://huggingface.co/spaces/arihantbansal/glimmer-cua (X post: https://x.com/arihantbansal/status/2132206305142325274) and `competition/glimmer_cua/REPORT.md`.
 
 ## How to reproduce
 
@@ -46,7 +46,7 @@ Needs 1× NVIDIA H200 inside `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Ful
 
 ## Limits
 
-Earlier development examined errors on the full benchmark suite, so the holdout split is retrospective, and exact RGB/dHash filtering cannot rule out visually similar screens. Standalone v2 regresses on missing-target refusal in Chromium (24/60 → 3/60; 59/140 vs Base 64/140); an optional visual Preview adapter recovers 16/39 missing drags (75/140) but still dispatches all 21/21 missing clicks. Archived benchmark scores are from 1 greedy run per model (seed 42).
+Earlier development examined errors on the full benchmark suite, so the holdout split is retrospective, and exact RGB/dHash filtering cannot rule out visually similar screens. Standalone Glimmer-CUA regresses on missing-target refusal in Chromium (24/60 → 3/60; 59/140 vs Base 64/140); an optional visual Preview adapter recovers 16/39 missing drags (75/140) but still dispatches all 21/21 missing clicks. Archived benchmark scores are from 1 greedy run per model (seed 42).
 
 ## Acknowledgment
 

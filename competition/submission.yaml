@@ -21,7 +21,7 @@ schema: 1
 
 track: "ft-meta"
 partner_tracks: ["modal", "nebius"]
-title: "Glimmer-CUA v2 learns where to start and end a drag"
+title: "Glimmer-CUA learns where to start and end a drag"
 description: "We post-trained Meta's Muse-Glimmer-30B with Halo SFT and offline GRPO, then blended 35% base and 65% post-GRPO weights to predict click and drag coordinates from a screenshot, request, and action type. We evaluated single-pass strict accuracy across four benchmarks (4,655 holdout tasks) and verified real DOM application state across 140 live Chromium trials."
 base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 
@@ -82,7 +82,7 @@ finetune:
     - "Modal: our Halo SFT Muse-Glimmer-30B checkpoint for offline GRPO rollouts"
   eval_command: "python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B --eval-source arihantbansal/glimmer-cua-eval --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/eval_out.json"
   eval_data: "https://huggingface.co/datasets/arihantbansal/glimmer-cua-eval"
-  post: ""
+  post: "https://x.com/arihantbansal/status/2132206305142325274"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -97,7 +97,7 @@ partner:
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
 
-final_review: false
+final_review: true
 trajectories:
   - "https://huggingface.co/datasets/arihantbansal/glimmer-cua-trajectories/resolve/main/trajectories.tar.gz"
 builds_on:
@@ -121,6 +121,6 @@ agents:
   - {name: "Antigravity (T3 Code)", model: "Gemini 4 Neon"}
   - {name: "Claude Code (T3 Code)", model: "Claude Opus 5.5"}
 notes: "Two-stage Halo pipeline: Stage 1 SFT (competition/glimmer_cua/sft_glimmer_cua_v2.yaml, 1,272 steps), Stage 2 offline GRPO (competition/glimmer_cua/offline_grpo_glimmer_cua_v2.yaml, 371 steps on 989 spatial groups), followed by 35% Base + 65% GRPO FP32 weight blending. See competition/glimmer_cua/REPRODUCE.md and competition/glimmer_cua/REPORT.md."
-limitations: "Earlier development examined errors on the full benchmark suite, so the 4,655-task holdout comparison is retrospective. Exact RGB/dHash matching cannot rule out visually similar screens. Standalone v2 regresses sharply on missing-target refusals in Chromium (24/60 -> 3/60; 59/140 vs Base 64/140); adding the optional visual Preview adapter reaches 75/140 by catching 16/39 missing drags but still executes all 21/21 missing clicks. Archived benchmark numbers reflect 1 greedy run per model (seed 42)."
+limitations: "Earlier development examined errors on the full benchmark suite, so the 4,655-task holdout comparison is retrospective. Exact RGB/dHash matching cannot rule out visually similar screens. Standalone Glimmer-CUA regresses sharply on missing-target refusals in Chromium (24/60 -> 3/60; 59/140 vs Base 64/140); adding the optional visual Preview adapter reaches 75/140 by catching 16/39 missing drags but still executes all 21/21 missing clicks. Archived benchmark numbers reflect 1 greedy run per model (seed 42)."
 extra:
   model: "meta-models/Muse-Glimmer-30B"

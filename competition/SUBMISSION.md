@@ -1,45 +1,53 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-meta
+- Model: meta-models/Muse-Glimmer-30B
+- Category (optimization tracks): n/a
+- Reference row (optimization tracks): n/a
+- Best-use tracks: modal, nebius
+- Team lead: @arihantbansal
+- Branch of the public fork that holds the final code: ft-meta
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-trained `meta-models/Muse-Glimmer-30B` with Halo to act as a System-1 GUI grounding model that outputs exact `click(x, y)`, `drag(x1, y1, x2, y2)`, or `not_found()` actions on a 0–1000 coordinate grid. In `competition/glimmer_cua/`, we built a zero-overlap dataset builder (`build_dataset.py`), a two-stage Halo recipe (Stage 1 SFT LoRA for 1,272 steps on 20,350 conversations, followed by Stage 2 offline GRPO LoRA for 371 steps on 989 spatially scored rollout groups), an FP32 weight blender (35% base + 65% GRPO), a unified evaluator (`eval_cua.py`), and a 140-trial live Chromium DOM harness (`browser/`). On DragOn, strict drag accuracy rose 6.5× (5.11% → 33.52%), and even on the 677 drags where both models already emitted valid syntax, exact dual-box hits rose from 45 to 223.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Headline metric (equal-weight mean of four single-pass strict accuracies): **57.09% → 70.48%** (+13.38 percentage points, 95% screenshot-cluster bootstrap CI 12.20 to 14.49). Conditions: 1× NVIDIA H200 (Halo Hopper 1.3.0 image), greedy decoding (`do_sample=false`), batch size 6, `add_special_tokens=false`, seed 42, 1 archived greedy run per model, excluding 837 selection-screenshot overlaps (4,655 tasks across 3,383 unique screenshots).
+
+- DragOn (n=880): 5.11% → 33.52%
+- ScreenSpot-Pro (n=1,458): 49.04% → 60.43%
+- WebClick (n=1,045): 84.59% → 91.96%
+- ScreenSpot-v2 (n=1,272): 89.62% → 95.99%
+- Chromium live browser visible targets (n=80): 50.0% → 70.0% (40/80 → 56/80)
+- Chromium live browser missing targets refused (n=60): 40.0% → 5.0% (24/60 → 3/60)
+- Chromium live browser overall standalone (n=140): 45.71% → 42.14% (64/140 → 59/140)
+
+Full details, paired outcomes, and interactive browser trials: https://huggingface.co/spaces/arihantbansal/glimmer-cua-v2 and `competition/glimmer_cua/REPORT.md`.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B-v2 --eval-source arihantbansal/glimmer-cua-eval-v2 --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/glimmer_cua_v2_eval.json
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Needs 1× NVIDIA H200 inside `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Full end-to-end training from `meta-models/Muse-Glimmer-30B` runs via `bash competition/glimmer_cua/run_pipeline.sh /data/cua_v2` (see `competition/glimmer_cua/REPRODUCE.md`). Saved numbers verify on CPU via `python competition/glimmer_cua/results/summarize.py` and `python -m competition.glimmer_cua.browser.verify`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- `meta-models/Muse-Glimmer-30B` (`1297fd7dfeac4598948a5d15886968435c81c2b7`)
+- `mlfoundations-cua-dev/easyr1-103k-4MP-jedi-ui-vision-gta1-data-bbox-filtered-0p05` (`836cfb070e50b64bc253e4eee27724df1ec0b48a`)
+- `mlfoundations-cua-dev/agentnet-clicks` (`97d22ca7ee3cdbf19230f3502bfa67939d858e5b`, OpenCUA, https://arxiv.org/abs/2508.09123)
+- `HuggingFaceH4/ultrachat_200k` (`8049631c405ae6576f93f445c6b8166f76f5505a`)
+- `Hcompany/DragOn` (`3451c1fc3543c18fc3361a32bfe1f12cc69b64b5`), `likaixin/ScreenSpot-Pro` (`210e78d3844251110bff86c95835ebd37a6930fa`), `OS-Copilot/ScreenSpot-v2` (`5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c`), `Hcompany/WebClick` (`9482a7d5aaa8f4cd5d28d9ed0c8e0c48d20b1e4a`)
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Earlier development examined errors on the full benchmark suite, so the holdout split is retrospective, and exact RGB/dHash filtering cannot rule out visually similar screens. Standalone v2 regresses on missing-target refusal in Chromium (24/60 → 3/60; 59/140 vs Base 64/140); an optional visual Preview adapter recovers 16/39 missing drags (75/140) but still dispatches all 21/21 missing clicks. Archived benchmark scores are from 1 greedy run per model (seed 42).
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @arihantbansal, 2026-12-03

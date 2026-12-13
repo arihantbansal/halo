@@ -1,0 +1,172 @@
+{
+  "collection_version": 2,
+  "seed": 20261208,
+  "eval_counts": {
+    "screenspot_pro": 1581,
+    "dragon_eval": 1000,
+    "webclick": 1639,
+    "screenspot_v2": 1272
+  },
+  "unique_eval_images": 3731,
+  "unique_eval_thumb_md5": 3727,
+  "unique_eval_dhashes": 3198,
+  "eval_max_hamming": 4,
+  "dropped_eval_overlap": 53987,
+  "dropped_eval_overlap_by_source": {
+    "easyr1": 272,
+    "agentnet": 119,
+    "dragon_slide_resize": 26,
+    "dragon_text_highlight": 1022,
+    "dragon_sheet": 2415,
+    "dragon_slider": 50133
+  },
+  "dropped_eval_overlap_by_source_and_phase": {
+    "easyr1": {
+      "eval_pre_jpeg": 261,
+      "eval_post_jpeg": 11
+    },
+    "agentnet": {
+      "eval_pre_jpeg": 113,
+      "eval_post_jpeg": 6
+    },
+    "dragon_slide_resize": {
+      "eval_pre_jpeg": 24,
+      "eval_post_jpeg": 2
+    },
+    "dragon_text_highlight": {
+      "eval_pre_jpeg": 885,
+      "eval_post_jpeg": 137
+    },
+    "dragon_sheet": {
+      "eval_pre_jpeg": 2337,
+      "eval_post_jpeg": 78
+    },
+    "dragon_slider": {
+      "eval_pre_jpeg": 49699,
+      "eval_post_jpeg": 434
+    }
+  },
+  "rejections_by_source_and_variant": {
+    "easyr1": {
+      "click/low_resolution": 2552,
+      "click/source_filter": 3535,
+      "click/eval_pre_jpeg": 177,
+      "click/duplicate_image": 2487,
+      "click/invalid_instruction": 111,
+      "click/eval_post_jpeg": 5,
+      "click_crop/eval_pre_jpeg": 82,
+      "click_crop/eval_post_jpeg": 6,
+      "click_crop/duplicate_image": 3,
+      "click_holdout/eval_pre_jpeg": 2
+    },
+    "agentnet": {
+      "click/duplicate_image": 560,
+      "click/eval_pre_jpeg": 66,
+      "click/eval_post_jpeg": 2,
+      "click/invalid_instruction": 1,
+      "click_crop/eval_pre_jpeg": 47,
+      "click_crop/eval_post_jpeg": 4
+    },
+    "dragon_slide_resize": {
+      "full/eval_pre_jpeg": 24,
+      "full/eval_post_jpeg": 2,
+      "full/duplicate_image": 6
+    },
+    "dragon_text_highlight": {
+      "full/eval_pre_jpeg": 885,
+      "full/eval_post_jpeg": 135,
+      "full/duplicate_image": 1,
+      "drag_crop/eval_post_jpeg": 2
+    },
+    "dragon_sheet": {
+      "full/eval_pre_jpeg": 2314,
+      "full/eval_post_jpeg": 77,
+      "full/duplicate_image": 410,
+      "drag_crop/eval_pre_jpeg": 23,
+      "drag_crop/eval_post_jpeg": 1
+    },
+    "dragon_slider": {
+      "full/eval_pre_jpeg": 49699,
+      "full/eval_post_jpeg": 434,
+      "full/duplicate_image": 1899
+    }
+  },
+  "split_totals": {
+    "sft_train": 20350,
+    "sft_val": 700,
+    "grpo_pool": 5500,
+    "abstention": 100
+  },
+  "source_counts": {
+    "sft_train": {
+      "agentnet": 3854,
+      "easyr1": 4546,
+      "dragon_slide_resize": 3300,
+      "dragon_text_highlight": 3300,
+      "dragon_sheet": 2506,
+      "dragon_slider": 2244,
+      "ultrachat_replay": 600
+    },
+    "sft_val": {
+      "agentnet": 144,
+      "easyr1": 156,
+      "dragon_slide_resize": 100,
+      "dragon_text_highlight": 100,
+      "dragon_sheet": 100,
+      "dragon_slider": 100
+    },
+    "grpo_pool": {
+      "agentnet": 1129,
+      "easyr1": 1371,
+      "dragon_slide_resize": 900,
+      "dragon_text_highlight": 900,
+      "dragon_sheet": 600,
+      "dragon_slider": 600
+    },
+    "abstention": {
+      "easyr1": 30,
+      "agentnet": 20,
+      "dragon_sheet": 26,
+      "dragon_slider": 24
+    }
+  },
+  "small_clicks": {
+    "sft_train": {
+      "small": 5745,
+      "total": 6000
+    },
+    "sft_val": {
+      "small": 281,
+      "total": 300
+    },
+    "grpo_pool": {
+      "small": 2337,
+      "total": 2500
+    },
+    "sft_train_with_crops": {
+      "small": 7439,
+      "total": 8400
+    }
+  },
+  "click_crops": 2400,
+  "drag_crops": 900,
+  "drag_crops_by_domain": {
+    "slide_resize": 300,
+    "text_highlight": 300,
+    "sheet": 300
+  },
+  "abstention_train": 450,
+  "abstention_holdout": {
+    "present_click": 25,
+    "absent_click": 25,
+    "present_drag": 25,
+    "absent_drag": 25
+  },
+  "text_replay": 600,
+  "accepted_eval_overlaps": 0,
+  "cross_split_md5_or_dhash_matches": 0,
+  "audited_export_images": 25600,
+  "collection_elapsed_s": 1196.67,
+  "drag_prompt_mode": "direct",
+  "render_elapsed_s": 1.3
+}

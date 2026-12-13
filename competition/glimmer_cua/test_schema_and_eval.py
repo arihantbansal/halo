@@ -194,7 +194,7 @@ class EvalTests(unittest.TestCase):
         (self.source / f"{name}.jsonl").write_text("".join(f"{json.dumps(row)}\n" for row in rows), encoding="utf-8")
 
     def test_cli_example_uses_the_supported_flag(self):
-        self.assertIn("--eval_source", eval_cua.__doc__)
+        self.assertIn("--eval-source", eval_cua.__doc__)
         self.assertNotIn("--eval_dir", eval_cua.__doc__)
 
     def test_cli_rejects_nonpositive_batch_sizes_before_loading_benchmarks(self):

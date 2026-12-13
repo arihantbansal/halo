@@ -14,12 +14,12 @@ for seed in 42 43 44; do
             checkpoint=meta-models/Muse-Glimmer-30B
             revision=1297fd7dfeac4598948a5d15886968435c81c2b7
         else
-            checkpoint=arihantbansal/Glimmer-CUA-30B-v2
+            checkpoint=arihantbansal/Glimmer-CUA-30B
             revision=$1
         fi
         python competition/glimmer_cua/eval_cua.py \
             --model-path "$checkpoint" --revision "$revision" \
-            --eval-source arihantbansal/glimmer-cua-eval-v2 --eval-revision "$2" \
+            --eval-source arihantbansal/glimmer-cua-eval --eval-revision "$2" \
             --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed "$seed" \
             --output-json "$3/$model-$seed.json"
     done

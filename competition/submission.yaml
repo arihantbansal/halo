@@ -30,7 +30,7 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # ------------------------------------------------------------------------------------------------------------
 
 run:
-  command: "python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B-v2 --eval-source arihantbansal/glimmer-cua-eval-v2 --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/glimmer_cua_v2_eval.json"
+  command: "python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B --eval-source arihantbansal/glimmer-cua-eval --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/glimmer_cua_v2_eval.json"
   config: "competition/glimmer_cua/sft_glimmer_cua_v2.yaml"
   gpus: 1
   hardware: "H200"
@@ -73,15 +73,15 @@ optimization:
 # ------------------------------------------------------------------------------------------------------------
 
 finetune:
-  checkpoint: "https://huggingface.co/arihantbansal/Glimmer-CUA-30B-v2"
+  checkpoint: "https://huggingface.co/arihantbansal/Glimmer-CUA-30B"
   recipe: "competition/glimmer_cua/sft_glimmer_cua_v2.yaml"
   command: "bash competition/glimmer_cua/run_pipeline.sh /data/cua_v2"
-  dataset: "https://huggingface.co/datasets/arihantbansal/glimmer-cua-train-v2"
+  dataset: "https://huggingface.co/datasets/arihantbansal/glimmer-cua-train"
   dataset_code: "competition/glimmer_cua/build_dataset.py"
   generated_with:
     - "Modal: our Halo SFT Muse-Glimmer-30B checkpoint for offline GRPO rollouts"
-  eval_command: "python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B-v2 --eval-source arihantbansal/glimmer-cua-eval-v2 --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/eval_out.json"
-  eval_data: "https://huggingface.co/datasets/arihantbansal/glimmer-cua-eval-v2"
+  eval_command: "python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B --eval-source arihantbansal/glimmer-cua-eval --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/eval_out.json"
+  eval_data: "https://huggingface.co/datasets/arihantbansal/glimmer-cua-eval"
   post: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -90,8 +90,8 @@ finetune:
 
 partner:
   used: "Modal for all Halo SFT, offline GRPO rollouts and training (3.48h for GRPO), FP32 weight blending, benchmark evaluation, and live Chromium inference on 1x H200 at a time. Nebius Token Factory for two hosted baseline comparisons of 360 requests each (Qwen/Qwen3.8-27B and nvidia/Nemotron-3.5-Super-VL)."
-  url: "https://huggingface.co/spaces/arihantbansal/glimmer-cua-v2"
-  video: "https://arihantbansal-glimmer-cua-v2.static.hf.space/glimmer_cua_reel_v2.mp4"
+  url: "https://huggingface.co/spaces/arihantbansal/glimmer-cua"
+  video: "https://arihantbansal-glimmer-cua.static.hf.space/glimmer_cua_reel_v2.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -110,7 +110,7 @@ builds_on:
   - "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/tree/210e78d3844251110bff86c95835ebd37a6930fa"
   - "https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2/tree/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c"
   - "https://huggingface.co/datasets/Hcompany/WebClick/tree/9482a7d5aaa8f4cd5d28d9ed0c8e0c48d20b1e4a"
-writeup: "https://huggingface.co/spaces/arihantbansal/glimmer-cua-v2"
+writeup: "https://huggingface.co/spaces/arihantbansal/glimmer-cua"
 artifacts:
   - "competition/glimmer_cua/results/paired.csv"
   - "competition/glimmer_cua/results/metrics.json"

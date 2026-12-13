@@ -50,7 +50,7 @@ from competition.glimmer_cua.schema import (  # noqa: E402
     score_drag,
 )
 
-DEFAULT_EVAL_SOURCE = "arihantbansal/glimmer-cua-eval-v2"
+DEFAULT_EVAL_SOURCE = "arihantbansal/glimmer-cua-eval"
 BENCHMARKS = ("screenspot_pro", "dragon_eval", "webclick", "screenspot_v2")
 ZOOM = "screenspot_pro_zoom"
 PREVIEW = "dragon_eval_preview"

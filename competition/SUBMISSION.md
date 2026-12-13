@@ -26,12 +26,12 @@ Headline metric (equal-weight mean of four single-pass strict accuracies): **57.
 - Chromium live browser missing targets refused (n=60): 40.0% → 5.0% (24/60 → 3/60)
 - Chromium live browser overall standalone (n=140): 45.71% → 42.14% (64/140 → 59/140)
 
-Full details, paired outcomes, and interactive browser trials: https://huggingface.co/spaces/arihantbansal/glimmer-cua-v2 and `competition/glimmer_cua/REPORT.md`.
+Full details, paired outcomes, and interactive browser trials: https://huggingface.co/spaces/arihantbansal/glimmer-cua and `competition/glimmer_cua/REPORT.md`.
 
 ## How to reproduce
 
 ```bash
-python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B-v2 --eval-source arihantbansal/glimmer-cua-eval-v2 --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/glimmer_cua_v2_eval.json
+python competition/glimmer_cua/eval_cua.py --model-path arihantbansal/Glimmer-CUA-30B --eval-source arihantbansal/glimmer-cua-eval --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 --output-json /tmp/glimmer_cua_v2_eval.json
 ```
 
 Needs 1× NVIDIA H200 inside `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Full end-to-end training from `meta-models/Muse-Glimmer-30B` runs via `bash competition/glimmer_cua/run_pipeline.sh /data/cua_v2` (see `competition/glimmer_cua/REPRODUCE.md`). Saved numbers verify on CPU via `python competition/glimmer_cua/results/summarize.py` and `python -m competition.glimmer_cua.browser.verify`.

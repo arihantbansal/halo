@@ -32,7 +32,7 @@ For one run, substitute the model and revision as a pair. The base command is
 python competition/glimmer_cua/eval_cua.py \
   --model-path meta-models/Muse-Glimmer-30B \
   --revision 1297fd7dfeac4598948a5d15886968435c81c2b7 \
-  --eval-source arihantbansal/glimmer-cua-eval-v2 --eval-revision "$EVAL_REV" \
+  --eval-source arihantbansal/glimmer-cua-eval --eval-revision "$EVAL_REV" \
   --exclude-gate360 --batch-size 6 --add-special-tokens=false --seed 42 \
   --output-json "$SCRATCH/base-42.json"
 ```
